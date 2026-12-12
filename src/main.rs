@@ -6,8 +6,8 @@ fn main() {
         quit_app();
     }
     let temperature: f64 = get_temperature();
-    decide_conversion_type(conversion_type, temperature);
-    println!("Type: {}. Temp: {}.", conversion_type, temperature);
+    let converted_temp: f64 = convert_temp(conversion_type, temperature);
+    println!("Type: {}. Temp: {}. Converted temp: {}", conversion_type, temperature, converted_temp);
 }
 
 fn get_temperature() -> f64 {
@@ -40,15 +40,23 @@ fn get_conversion_type() -> char {
     }
 }
 
-fn decide_conversion_type(conversion_type: char, _temp: f64) {
+fn convert_temp(conversion_type: char, temp: f64) -> f64 {
     if conversion_type == 'c' {
-        // Celsius to Fahrenheit
+        celsius_to_fahrenheit(temp)
     } else {
-        // Fahrenheit to Celsius
+        fahrenheit_to_celsius(temp)
     }
 }
 
 fn quit_app() {
     println!("Thank you for using the app, goodbye!");
     process::exit(1);
+}
+
+fn celsius_to_fahrenheit(_c: f64) -> f64 {
+    0.0
+}
+
+fn fahrenheit_to_celsius(_f: f64) -> f64 {
+    0.0
 }
