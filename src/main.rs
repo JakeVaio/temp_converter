@@ -40,8 +40,7 @@ fn get_temperature() -> f64 {
         let mut input: String = String::new();
         io::stdin()
             .read_line(&mut input)
-            .expect("Failed to read line");
-
+            .expect("Error reading line");
         match input.trim().parse() {
             Ok(temp) => return temp,
             _ => println!("Enter a number"),
@@ -55,8 +54,7 @@ fn get_conversion_type() -> char {
         let mut input: String = String::new();
         io::stdin()
             .read_line(&mut input)
-            .expect("Failed to read line");
-
+            .expect("Error reading line");
         match input.trim().parse() {
             Ok(char) if char == 'c' || char == 'f' || char == 'q' => return char,
             _ => println!("Please enter 'c', 'f' or 'q' to quit."),
