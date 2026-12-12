@@ -5,6 +5,7 @@ fn main() {
     if conversion_type == 'q' {
         quit_app();
     }
+
     let temperature: f64 = get_temperature();
     let converted_temp: f64 = convert_temp(conversion_type, temperature);
     println!(
