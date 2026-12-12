@@ -1,4 +1,4 @@
-use std::io;
+use std::{io, process};
 
 fn main() {
     let conversion_type: char = get_conversion_type();
@@ -42,6 +42,11 @@ fn _decide_conversion_type(conversion_type: char) {
     } else if conversion_type == 'f' {
         // Fahrenheit to Celsius
     } else {
-        // Quit
+        //quit_app();
     }
+}
+
+fn _quit_app() {
+    println!("Thank you for using the app, goodbye!");
+    process::exit(1);
 }
