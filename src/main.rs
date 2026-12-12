@@ -30,7 +30,10 @@ fn print_outputs(conversion_type: char, temp: f64, converted_temp: f64) {
     } else {
         println!("Conversion: Fahrenheit to Celsius.");
         println!("Temperature entered: {:.1} Degrees Fahrenheit", temp);
-        println!("Converted temperature: {:.1} Degrees Celsius", converted_temp);
+        println!(
+            "Converted temperature: {:.1} Degrees Celsius",
+            converted_temp
+        );
     }
 }
 
