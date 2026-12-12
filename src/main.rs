@@ -1,12 +1,22 @@
 use std::{io, process};
 
 fn main() {
-    let conversion_type: char = get_conversion_type();
-    let temperature: i32 = get_temperature();
-    println!("Type: {}. Temp: {}.", conversion_type, temperature);
+    loop {
+        let conversion_type: char = get_conversion_type();
+        if conversion_type == 'q' {
+            quit_app();
+        }
+
+        let temperature: f64 = get_temperature();
+        let converted_temp: f64 = convert_temp(conversion_type, temperature);
+        println!(
+            "Type: {}. Temp: {}. Converted temp: {:.1}",
+            conversion_type, temperature, converted_temp
+        );
+    }
 }
 
-fn get_temperature() -> i32 {
+fn get_temperature() -> f64 {
     loop {
         println!("What temperature would you like to convert?");
         let mut input: String = String::new();
@@ -23,7 +33,7 @@ fn get_temperature() -> i32 {
 
 fn get_conversion_type() -> char {
     loop {
-        println!("Are you converting from (c)Celsius or (f)Fahrenheit?");
+        println!("Are you converting from (c)Celsius or (f)Fahrenheit?. Press (q) to quit.");
         let mut input: String = String::new();
         io::stdin()
             .read_line(&mut input)
@@ -36,17 +46,23 @@ fn get_conversion_type() -> char {
     }
 }
 
-fn _decide_conversion_type(conversion_type: char) {
+fn convert_temp(conversion_type: char, temp: f64) -> f64 {
     if conversion_type == 'c' {
-        // Celsius to Fahrenheit
-    } else if conversion_type == 'f' {
-        // Fahrenheit to Celsius
+        celsius_to_fahrenheit(temp)
     } else {
-        //quit_app();
+        fahrenheit_to_celsius(temp)
     }
 }
 
-fn _quit_app() {
+fn quit_app() {
     println!("Thank you for using the app, goodbye!");
     process::exit(1);
+}
+
+fn celsius_to_fahrenheit(c: f64) -> f64 {
+    c * 9.0 / 5.0 + 32.0
+}
+
+fn fahrenheit_to_celsius(f: f64) -> f64 {
+    (f - 32.0) * 5.0 / 9.0
 }
