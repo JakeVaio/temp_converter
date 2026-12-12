@@ -2,6 +2,7 @@ use std::{io, process};
 
 fn main() {
     loop {
+        title();
         let conversion_type: char = get_conversion_type();
         if conversion_type == 'q' {
             quit_app();
@@ -9,10 +10,27 @@ fn main() {
 
         let temperature: f64 = get_temperature();
         let converted_temp: f64 = convert_temp(conversion_type, temperature);
+        print_outputs(conversion_type, temperature, converted_temp);
+    }
+}
+
+fn title() {
+    println!("-- Temperature converter --");
+    println!("Type (q) at any prompt to quit.")
+}
+
+fn print_outputs(conversion_type: char, temp: f64, converted_temp: f64) {
+    if conversion_type == 'c' {
+        println!("Conversion: Celsius to Fahrenheit.");
+        println!("Temperature entered: {} Degrees Celsius", temp);
         println!(
-            "Type: {}. Temp: {}. Converted temp: {:.1}",
-            conversion_type, temperature, converted_temp
+            "Converted temperature: {} Degrees Fahrenheit",
+            converted_temp
         );
+    } else {
+        println!("Conversion: Fahrenheit to Celsius.");
+        println!("Temperature entered: {} Degrees Fahrenheit", temp);
+        println!("Converted temperature: {} Degrees Celsius", converted_temp);
     }
 }
 
@@ -33,7 +51,7 @@ fn get_temperature() -> f64 {
 
 fn get_conversion_type() -> char {
     loop {
-        println!("Are you converting from (c)Celsius or (f)Fahrenheit?. Press (q) to quit.");
+        println!("Are you converting from (c)Celsius or (f)Fahrenheit?");
         let mut input: String = String::new();
         io::stdin()
             .read_line(&mut input)
