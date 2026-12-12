@@ -2,6 +2,9 @@ use std::{io, process};
 
 fn main() {
     let conversion_type: char = get_conversion_type();
+    if conversion_type == 'q' {
+        quit_app();
+    }
     let temperature: f64 = get_temperature();
     decide_conversion_type(conversion_type, temperature);
     println!("Type: {}. Temp: {}.", conversion_type, temperature);
@@ -40,14 +43,12 @@ fn get_conversion_type() -> char {
 fn decide_conversion_type(conversion_type: char, _temp: f64) {
     if conversion_type == 'c' {
         // Celsius to Fahrenheit
-    } else if conversion_type == 'f' {
-        // Fahrenheit to Celsius
     } else {
-        //quit_app();
+        // Fahrenheit to Celsius
     }
 }
 
-fn _quit_app() {
+fn quit_app() {
     println!("Thank you for using the app, goodbye!");
     process::exit(1);
 }
