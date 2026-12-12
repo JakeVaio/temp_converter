@@ -1,17 +1,19 @@
 use std::{io, process};
 
 fn main() {
-    let conversion_type: char = get_conversion_type();
-    if conversion_type == 'q' {
-        quit_app();
-    }
+    loop {
+        let conversion_type: char = get_conversion_type();
+        if conversion_type == 'q' {
+            quit_app();
+        }
 
-    let temperature: f64 = get_temperature();
-    let converted_temp: f64 = convert_temp(conversion_type, temperature);
-    println!(
-        "Type: {}. Temp: {}. Converted temp: {:.1}",
-        conversion_type, temperature, converted_temp
-    );
+        let temperature: f64 = get_temperature();
+        let converted_temp: f64 = convert_temp(conversion_type, temperature);
+        println!(
+            "Type: {}. Temp: {}. Converted temp: {:.1}",
+            conversion_type, temperature, converted_temp
+        );
+    }
 }
 
 fn get_temperature() -> f64 {
@@ -31,7 +33,7 @@ fn get_temperature() -> f64 {
 
 fn get_conversion_type() -> char {
     loop {
-        println!("Are you converting from (c)Celsius or (f)Fahrenheit?");
+        println!("Are you converting from (c)Celsius or (f)Fahrenheit?. Press (q) to quit.");
         let mut input: String = String::new();
         io::stdin()
             .read_line(&mut input)
