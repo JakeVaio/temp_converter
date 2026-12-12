@@ -3,7 +3,6 @@ use std::io;
 fn main() {
     let conversion_type: char = get_conversion_type();
     let temperature: i32 = get_temperature();
-
     println!("Type: {}. Temp: {}.", conversion_type, temperature);
 }
 
