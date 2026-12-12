@@ -7,7 +7,10 @@ fn main() {
     }
     let temperature: f64 = get_temperature();
     let converted_temp: f64 = convert_temp(conversion_type, temperature);
-    println!("Type: {}. Temp: {}. Converted temp: {}", conversion_type, temperature, converted_temp);
+    println!(
+        "Type: {}. Temp: {}. Converted temp: {:.1}",
+        conversion_type, temperature, converted_temp
+    );
 }
 
 fn get_temperature() -> f64 {
@@ -53,10 +56,10 @@ fn quit_app() {
     process::exit(1);
 }
 
-fn celsius_to_fahrenheit(_c: f64) -> f64 {
-    0.0
+fn celsius_to_fahrenheit(c: f64) -> f64 {
+    c * 9.0 / 5.0 + 32.0
 }
 
-fn fahrenheit_to_celsius(_f: f64) -> f64 {
-    0.0
+fn fahrenheit_to_celsius(f: f64) -> f64 {
+    (f - 32.0) * 5.0 / 9.0
 }
