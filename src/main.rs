@@ -1,7 +1,7 @@
 use std::io;
 
 fn main() {
-    let conversion_type: char = get_conversion_type();
+    let _conversion_type: char = get_conversion_type();
 }
 
 fn get_conversion_type() -> char {
@@ -16,5 +16,15 @@ fn get_conversion_type() -> char {
             Ok(char) if char == 'c' || char == 'f' || char == 'q' => return char,
             _ => println!("Please enter 'c', 'f' or 'q' to quit."),
         }
+    }
+}
+
+fn _decide_conversion_type(conversion_type: char) {
+    if conversion_type == 'c' {
+        // Celsius to Fahrenheit
+    } else if conversion_type == 'f' {
+        // Fahrenheit to Celsius
+    } else {
+        // Quit
     }
 }
