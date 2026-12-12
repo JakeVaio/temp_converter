@@ -2,12 +2,12 @@ use std::io;
 
 fn main() {
     let conversion_type: char = get_conversion_type();
-    let temperature: u32 = get_temperature();
+    let temperature: i32 = get_temperature();
 
     println!("Type: {}. Temp: {}.", conversion_type, temperature);
 }
 
-fn get_temperature() -> u32 {
+fn get_temperature() -> i32 {
     loop {
         println!("What temperature would you like to convert?");
         let mut input: String = String::new();
