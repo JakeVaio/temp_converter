@@ -1,7 +1,24 @@
 use std::io;
 
 fn main() {
-    let _conversion_type: char = get_conversion_type();
+    let conversion_type: char = get_conversion_type();
+    let temperature: i32 = get_temperature();
+    println!("Type: {}. Temp: {}.", conversion_type, temperature);
+}
+
+fn get_temperature() -> i32 {
+    loop {
+        println!("What temperature would you like to convert?");
+        let mut input: String = String::new();
+        io::stdin()
+            .read_line(&mut input)
+            .expect("Failed to read line");
+
+        match input.trim().parse() {
+            Ok(temp) => return temp,
+            _ => println!("Enter a number"),
+        }
+    }
 }
 
 fn get_conversion_type() -> char {
